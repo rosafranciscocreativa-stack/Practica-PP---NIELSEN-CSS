@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+    Original
+    https://www.nielsen.com/es/about-us/responsibility-and-sustainability/ 
+  -->
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dropdown Tailwind</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- encabezado -->
+  <header class=" bg-write shadow-md">
+    <div class="max-w-7xl mx-auto px-6  flex items-center justify-between py-4">
+      <!-- Logo -->
+      <div class="flex items-center space-x-4 y-2">
+        <img src="IMAGENES/imgi_11_Nielsen_logo_206x56_(1).png" alt="Nielsen Logo" class="h-8">
+      </div>
+      <!-- Menú de navegación -->
+      <nav class="hidden md:flex space-x-6 text-1xl pt-6">
+        <a href="#" class="hover:underline  text-gray-700  hover:text-[#6E37f9]">Soluciones</a>
+        <a href="#" class="hover:underline  text-gray-700  hover:text-[#6E37f9] ">Perpectivas</a>
+        <a href="#" class="hover:underline  text-gray-700  hover:text-[#6E37f9]">Centro de datos</a>
+        <a href="#" class="hover:underline  text-gray-700  hover:text-[#6E37f9]">Acerca de</a>
+        <i class="fa-solid fa-magnifying-glass pb-2"> </i>
+        <i class="fa-regular fa-circle-user "> </i>
+        <button class="flex items-center space-x-1 bg-gray-200 text-gray-800 font-medium py-1.5 px-3 rounded-full">
+          <span>ES</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </nav>
+      <div>
+        <button id="openModal"
+          class="relative overflow-hidden px-6 py-3 font-semibold rounded-3xl border border-blue-600 group">
+          <span class="relative z-10 text-blue-700 group-hover:text-white transition-colors duration-1000">
+            Ponganse en contacto con nosotros
+          </span>
+          <span
+            class="absolute top-0 left-0 h-full w-0 bg-[#331d56cb] transition-all duration-1000 group-hover:w-full z-0  rounded-r-3xl">
+          </span>
+        </button>
+      </div>
+    </div>
+    <!-- Modal --> desde aqui
+    <div id="modal" class="fixed inset-0 flex- items-center justify-center bg-black bg-opacity-60 z-50 hidden">
+      <div class="bg-white rounded-lg shadow-xl w-3/5 p-8 relative flex">
+        <div class="w-1/3 flex flex-col gap-y-2 p-3">
+          <p>Póngase en contacto con nosotros</p>
+          <p class="text-3xl">Encuentre la solución adecuada para su empresa</p>
+          <p>En un mundo en constante cambio, estamos aquí para ayudarle a adelantarse a lo que está por venir con las
+            herramientas para medir, conectar y atraer a su público.</p>
+        </div>
+        <div
+          class="bg-white rounded-lg shadow-xl w-2/3 p-8 relative flex flex-col space-y-4 max-h-[90vh] overflow-auto">
+          <button id="closeModal"
+            class="absolute top-2 right-2 text-gray-400 hover:text-gray-800 text-2xl font-bold">&times;</button>
+          class="bg-white rounded-lg shadow-xl w-2/3 p-8 relative flex flex-col space-y-4 max-h-[90vh] overflow-auto">
+          <button id="closeModal"
+            class="absolute top-2 right-2 text-gray-400 hover:text-gray-800 text-2xl font-bold">&times;</button>
+
+          <h2 class="text-xl font-semibold mb-4">Formulario de petición de datos</h2>
+          <form class="flex flex-col gap-4" id="form" novalidate>
+            <!-- ¿Cómo podemos ayudarle? (select) -->
+            <form id="formulario" novalidate class="space-y-6 max-w-lg mx-auto"></form>
+
+            <div>
+              <label for="help" class="block font-medium mb-1">¿Cómo podemos ayudarle? <span
+                  class="text-red-600">*</span></label>
+              <select id="industry" name="industry" required class="peer w-full border rounded p-2">
+                <option value="" selected>Por favor, seleccione...</option>
+                <option value="AUDIENCE MEASUREMENT">Medición de la audiencia</option>
+                <option value="CONTENT SERVICES">Metadatos de contenido Gracenote</option>
+                <option value="AUDIENCE OUTCOMES">Optimización del marketing</option>
+                <option value="MEDIA PLANNING">Planificación de medios</option>
+                <option value="RETAIL AND TRANSACTION DATA">Datos sobre comercio y transacciones</option>
+                <option value="SPORTS MARKETING OPTIMIZATION">Optimización del marketing deportivo</option>
+                <option value="Former and current employee inquiries">Consultas de antiguos y actuales empleados
+                </option>
+                <option value="Careers and Internships Opportunities">Oportunidades de empleo y prácticas</option>
+              </select>
+              <p class="text-sm text-pink-600 mt-1 hidden peer-invalid:block">
+                Este campo es obligatorio.</p>
+            </div>
+
+            <!-- Nombre y Apellido -->
+            <div class="flex gap-4">
+              <div class="flex-1">
+                <label for="name" class="block font-medium mb-1">Nombre <span class="text-red-600">*</span></label>
+                <input id="name" name="name" type="text" required placeholder="First Name"
+                  class="peer w-full border rounded p-2 [.validated_&]:invalid:border-pink-600 [.validated_&]:invalid:ring-2 [.validated_&]:invalid:ring-pink-200" />
+                <p class="mt-[-1] hidden [.validated_&]:peer-invalid:block text-pink-600 text-sm">Ingrese el nombre</p>
+              </div>
+              <form id="formulario" novalidate class="space-y-6 max-w-lg mx-auto"></form>
+              <div class="flex gap-4">
+                <div class="flex-1">
+                  <label for="lastname" class="block font-medium mb-1">Apellido <span
+                      class="text-red-600">*</span></label>
+                  <input id="lastname" name="lastname" type="text" required placeholder="Last Name"
+                    class=" peer w-full border rounded p-2" />
+                  <p class="text-sm text-pink-600 mt-1 hidden peer-invalid:block">
+                    Este campo es obligatorio.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <form id="formulario" novalidate class="space-y-6 max-w-lg mx-auto"></form>
+            <div class="flex gap-4">
+              <div class="flex-1">
+                <label for="email" class="block font-medium mb-1">Dirección de correo electrónico profesional <span
+                    class="text-red-600">*</span></label>
+                <input id="email" name="email" type="email" required placeholder="email@example.com"
+                  class="peer w-full border rounded p-2" />
+                <p class="text-sm text-pink-600 mt-1 hidden peer-invalid:block">
+                  Este campo es obligatorio.
+                </p>
+
+              </div>
+            </div>
+
+            <!-- Puesto y Empresa -->
+            <form id="formulario" novalidate class="space-y-6 max-w-lg mx-auto"></form>
+            <div class="flex gap-4">
+              <div class="flex-1">
+                <label for="title" class="block font-medium mb-1">Puesto<span class="text-red-600">*</span></label>
+                <input id="title" name="title" type="text" required placeholder="e.g. Lead Strategist"
+                  class=" peer w-full border rounded p-2" />
+                <p class="text-sm text-pink-600 mt-1 hidden peer-invalid:block">
+                  Este campo es obligatorio.
+                </p>
+              </div>
+              <form id="formulario" novalidate class="space-y-6 max-w-lg mx-auto"></form>
+              <div class="flex-1">
+                <label for="company" class="block font-medium mb-1">Empresa <span class="text-red-600">*</span></label>
+                <input id="company" name="company" type="text" required placeholder="e.g. Nielsen"
+                  class=" peer w-full border rounded p-2" />
+              </div>
+            </div>
+
+            <!-- Industria -->
+            <div>
+              <label for="industry" class="block font-medium mb-1">Industria <span class="text-red-600">*</span></label>
+              <select id="industry" name="industry" required class="w-full border rounded p-2">
+                <option value="" selected>Por favor, seleccione...</option>
+                <option value="Agency">Agencia</option>
+                <option value="Food Beverage">Alimentación y bebidas</option>
+                <option value="Automotive">Automoción</option>
+                <option value="Consulting">Consultoría</option>
+                <option value="CPG">CPG</option>
+                <option value="Sports">Deportes</option>
+                <option value="Education">Educación</option>
+                <option value="Electronics">Electrónica</option>
+                <option value="Manufacturing">Fabricación</option>
+                <option value="Government">Gobierno</option>
+                <option value="Hospitality">Hostelería y viajes</option>
+                <option value="Real Estate">Inmobiliario</option>
+                <option value="Internet">Internet</option>
+                <option value="Media">Medios de comunicación</option>
+                <option value="Music">Música</option>
+                <option value="Other">Otros</option>
+                <option value="Pharmaceuticals">Productos farmacéuticos</option>
+                <option value="Publishing">Publicación</option>
+                <option value="Radio">Radio</option>
+                <option value="Healthcare">Sanidad</option>
+                <option value="Insurance">Seguros</option>
+                <option value="Finance">Servicios financieros</option>
+                <option value="Not for Profit">Sin ánimo de lucro</option>
+                <option value="Technology">Tecnología</option>
+                <option value="Telecommunications">Telecomunicaciones</option>
+                <option value="Television & Cable">Televisión y cable</option>
+                <option value="Retail">Venta al por menor</option>
+                <option value="Video Gaming">Videojuegos</option>
+              </select>
+            </div>
+
+            <!-- Ubicación -->
+            <div>
+              <label for="industry" class="block font-medium mb-1">Ubicación <span class="text-red-600">*</span></label>
+              <select id="industry" name="industry" required class="w-full border rounded p-2">
+                <option value="AF">Afganistán</option>
+                <option value="AL">Albania</option>
+                <option value="ES" selected>España</option>
+                <option value="US">Estados Unidos</option>
+                <option value="GB">Reino Unido</option>
+                <!-- Continúa con todos los países necesarios -->
+                <p class="text-sm text-pink-600 mt-1 hidden peer-invalid:block">
+                  Este campo es obligatorio.</p>
+              </select>
+
+            </div>
+
+            <!-- Cuéntenos más sobre sus necesidades -->
+            <div>
+              <label for="message" class="block font-medium mb-1">Cuéntenos más sobre sus necesidades: <span
+                  class="text-red-600">*</span></label>
+              <textarea id="message" name="message"
+                placeholder="ex. I want to maximize my marketing investment and know more about my audience." required
+                maxlength="255" class="w-full border rounded p-2 resize-none"></textarea>
+              <p class="text-sm text-gray-500 mt-1">255 caracteres como máximo.</p>
+            </div>
+
+            <!-- Suscripción al boletín -->
+            <div class="flex items-start space-x-2">
+              <input type="checkbox" id="newsletter" name="newsletter" value="news" class="mt-1">
+              <label for="newsletter" class="text-sm">Sí. Inscríbame para recibir información y noticias importantes en
+                el boletín semanal de Nielsen.</label>
+            </div>
+
+            <!-- Aceptación de comunicaciones de marketing -->
+            <div class="flex items-start space-x-2">
+              <input type="checkbox" id="marketing-comm" name="marketing_comm" value="true" class="mt-1" required>
+              <label for="marketing-comm" class="text-sm">
+                Inscríbeme para estar al tanto de las últimas tendencias con correos electrónicos sobre productos,
+                servicios y eventos.
+              </label>
+            </div>
+
+            <!-- Aviso legal -->
+            <p class="text-xs text-gray-500 mt-4">
+              Al hacer clic o pulsar el botón y compartir su información de contacto, acepta nuestro
+              <a href="https://www.nielsen.com/legal/privacy-principles/marketing-privacy-statement/" target="_blank"
+                class="underline text-blue-600">Aviso de privacidad</a>.
+              Puede darse de baja en cualquier momento siguiendo las instrucciones en nuestros correos.
+            </p>
+
+            <!-- Botón enviar -->
+            <button type="submit"
+              class="w-40 border-2 border-purple-700 text-purple-700 rounded-3xl px-4 py-2 hover:bg-purple-700 hover:text-white transition">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </header>
+  <section class="bg-blue-600 text-white py-20 h-full text-center">
+    <h1 class="text-4xl font-bold">Responsabilidad y sostenibilidad</h1>
+  </section>
+
+  <!-- MENÚ DE TABS -->
+  <nav class="bg-gray-50 px-10 border-t border-gray-200 space-y-4">
+    <ul class="flex justify-center space-x-20 px-8 py-4 text-sm font-medium text-gray-700">
+      <li>
+        <a href="#" class="hover:text-[#481551a4] font-normal  border-border-[blue-900] pb-1 text-1xl">Visión
+          general</a>
+      </li>
+      <li>
+        <a href="#" class="hover:text-[#481551a4] font-normal border-border-[blue-900] pb-1 text-1xl">Nuestra
+          actividad</a>
+      </li>
+      <li>
+        <a href="#" class="hover:text-[#481551a4] font-normal  border-border-[blue-900] pb-1 text-1xl">Nuestras
+          prácticas
+          e informes responsables</a>
+      </li>
+      <li>
+        <a href="#" class="hover:text-[#481551a4] font-normal  border-border-[blue-900] pb-1 text-1xl">Nuestro mundo</a>
+      </li>
+      <li>
+        <a href="#"
+          class="hover:text-[#481551a4] font-normal  border-border-[blue-900] pb-1 text-1xl">Reconocimiento</a>
+      </li>
+    </ul>
+  </nav>
+  <section class="max-w-4xl mx-auto px-4 py-16 space-y-16">
+    <!-- Bloque 1 -->
+    <div>
+      <p class="text-xs text-gray-500 mb-2">Visión general</p>
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Nuestra <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">responsabilidad</span> y
+        estrategia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-purple-500">de
+          sostenibilidad</span>
+      </h2>
+      <p class="text-base text-gray-700 leading-relaxed">
+        Como parte del propósito de Nielsen de impulsar un mejor futuro en los medios de comunicación para todas las
+        personas, nos esforzamos cada día por involucrar a nuestro personal, procesos, datos y tecnología para hacer de
+        Nielsen una empresa más responsable y hacer posible un mundo en el que todos estén incluidos y todos cuenten.
+        Nuestra estrategia medioambiental, social y de gobierno corporativo (ESG) tiene en cuenta los factores más
+        importantes que afectan a nuestro negocio, operaciones y grupos de interés a nivel global. A través de prácticas
+        empresariales responsables y sostenibles y de nuestro compromiso de retribuir con proyectos de voluntariado y
+        pro bono, nos preocupamos por las comunidades y los mercados en los que vivimos y desarrollamos nuestra
+        actividad.
+      </p>
+    </div>
+
+    <!-- Bloque 2 -->
+    <div>
+      <p class="text-xs text-gray-500 mb-2">Nuestra actividad</p>
+      <p class="text-lg font-bold text-gray-900 leading-relaxed">
+        En Nielsen, nuestros productos, nuestra plataforma de negocio y nuestro modelo operativo se centran en
+        garantizar que cada voz cuente. Las consideraciones e impactos ambientales, sociales y de gobernanza (ASG) se
+        entretejen en todo este trabajo.
+      </p>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Tarjeta 1 -->
+      <div>
+        <img src="IMAGENES/Rectangle-998.webp" alt="Imagen 1" class="rounded-md mb-4 w-full h-48 object-cover" />
+        <h3 class="font-semibold text-sm text-gray-900 mb-2">
+          Evaluación de temas clave ESG de Nielsen
+        </h3>
+        <p class="text-sm text-gray-700">
+          Involucramos regularmente a nuestros grupos de interés para seguir aprendiendo y comprendiendo cómo podemos
+          crear valor directa e indirectamente a través de nuestro negocio y en nuestras comunidades, hoy y en el
+          futuro.
+        </p>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div>
+        <img src="IMAGENES/Rectangle-998-2.webp" alt="Imagen 2" class="rounded-md mb-4 w-full h-48 object-cover" />
+        <h3 class="font-semibold text-sm text-gray-900 mb-2">
+          Sostenibilidad de la cadena de suministro
+        </h3>
+        <p class="text-sm text-gray-700">
+          Nuestra organización global de compras extiende nuestra responsabilidad y nuestros compromisos de
+          sostenibilidad a nuestra cadena de suministro mediante la gestión de los impactos ASG de nuestras compras.
+        </p>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div>
+        <img src="IMAGENES/women-collaborationn 3.webp" alt="" class="rounded-md mb-4 w-full h-48 object-cover" />
+        <h3 class="font-semibold text-sm text-gray-900 mb-2">
+          Inclusión empresarial, impacto y pertenencia
+        </h3>
+        <p class="text-sm text-gray-700">
+          Nos centramos en integrar sistemáticamente la inclusión y la responsabilidad en cuatro áreas de interés:
+          productos y liderazgo de pensamiento, personas, asociaciones empresariales y divulgación comunitaria.
+        </p>
+        <div>
+          <button id="openModal"
+            class="relative overflow-hidden px-6 py-3 font-semibold rounded-3xl border border-[#a061b4] group  text-right pr-8 pt-4 pb-8">
+            <span
+              class="relative z-10 text-[#a061b4] group-hover:text-white transition-colors duration-900 text-right pr-8 py-6 pb-4">
+              Más información
+            </span>
+
+            <span
+              class="absolute top-0 left-0 h-full w-0 bg-[#281f75] transition-all duration-900 group-hover:w-full z-0 rounded-r-3xl">
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <section class="grid md:grid-cols-2">
+    <!-- Imagen izquierda -->
+    <div class="w-full h-full">
+      <img src="IMAGENES/Rectangle-929.webp" alt="Imagen ESG" class="object-cover w-full h-full" />
+    </div>
+
+    <!-- Contenido derecha -->
+    <div class="bg-[#002242] text-white px-12 py-16 flex flex-col justify-center">
+      <!-- Tabs -->
+      <div class="mb-6 flex gap-2">
+        <button class="bg-white/20 text-white px-4 py-2 rounded-full">Visión general</button>
+        <button class="bg-white text-gray-800 px-4 py-2 rounded-full">Política medioambiental</button>
+      </div>
+
+      <!-- Título -->
+      <h2 class="text-2xl font-bold mb-4">
+        Nuestras prácticas e informes responsables
+      </h2>
+
+      <!-- Texto -->
+      <p class="text-white text-base leading-relaxed max-w-xl">
+        Para nuestros informes y divulgaciones relacionados con ASG, utilizamos nuestra evaluación de cuestiones clave
+        ASG no financieras, junto con marcos de información bien establecidos como el Consejo de Normas Contables de
+        Sostenibilidad (SASB) y el Grupo de Trabajo sobre Divulgaciones Financieras Relacionadas con el Clima (TCFD),
+        para ayudar a informar sobre cómo informamos de forma transparente y proactiva sobre temas ASG clave.
+      </p>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <!-- Etiqueta pequeña superior -->
+    <p class="text-sm text-gray-500 mb-2">Nuestro mundo</p>
+
+    <!-- Título -->
+    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-10 max-w-4xl">
+      Nielsen se compromete a fortalecer las comunidades y los mercados en los que vivimos y operamos. Aprovechamos el
+      poder de los datos para ayudar a desbloquear nuevas soluciones comprometiéndonos a aportar al menos 10 millones de
+      dólares de valor en especie al año para proyectos pro bono de Data for Good y voluntariado basado en habilidades.
+    </h2>
+
+    <!-- Grid de columnas -->
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Columna 1 -->
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">Voluntariado en Nielsen</h3>
+        <p class="text-gray-700 text-sm leading-relaxed">
+          Proporcionamos 24 horas de tiempo dedicado al voluntariado a cada empleado de Nielsen anualmente...
+          <a href="#" class="text-blue-600 underline">Grupos de Recursos Empresariales</a>,
+          <a href="#" class="text-blue-600 underline">Día de la Tierra</a> y
+          <a href="#" class="text-blue-600 underline">Día del Impacto Global de Nielsen</a>.
+        </p>
+      </div>
+
+      <!-- Columna 2 -->
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">Fundación Nielsen</h3>
+        <p class="text-gray-700 text-sm leading-relaxed">
+          La Fundación Nielsen es una fundación privada financiada originalmente por Nielsen. La misión de la Fundación
+          es impulsar...
+        </p>
+      </div>
+
+      <!-- Columna 3 -->
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-2">Datos para el <span class="text-xs align-top">Bien</span></h3>
+        <p class="text-gray-700 text-sm leading-relaxed">
+          En Nielsen fomentamos el voluntariado basado en habilidades a través del programa Data for Good. Estos
+          proyectos...
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="max-w-5xl mx-auto px-6 py-12">
+    <!-- Título -->
+    <h2 class="text-lg font-bold text-slate-900 mb-6">Reconocimiento</h2>
+
+    <!-- Item 1 -->
+    <div class="flex justify-between items-center py-4 border-b border-gray-200">
+      <span class="text-sm font-semibold text-slate-900">EcoVadis</span>
+      <a href="#" class="text-sm text-slate-900 flex items-center">
+        Seguir leyendo
+        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="flex justify-between items-center py-4 border-b border-gray-200">
+      <span class="text-sm font-semibold text-slate-900">JUST Capital</span>
+      <a href="#" class="text-sm text-slate-900 flex items-center">
+        Seguir leyendo
+        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <!-- Subtítulo -->
+    <p class="text-sm text-slate-500 mb-2">Recursos</p>
+
+    <!-- Título -->
+    <h2 class="text-xl font-bold text-slate-900 mb-8">Informes y políticas adicionales</h2>
+
+    <!-- Grid de tarjetas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Tarjeta -->
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Código de conducta de Nielsen
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Principios de privacidad de Nielsen
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Declaración sobre la esclavitud moderna
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Política y directrices medioambientales
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Traducción al francés Declaración de Nielsen sobre la esclavitud moderna
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">
+          Directrices de Nielsen sobre derechos humanos
+        </h3>
+        <a href="#" class="text-sm text-blue-600 hover:underline">
+          Seguir leyendo
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+  <footer class="bg-gray-100 text-sm text-gray-600 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- CTA Section -->
+      <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+        <div>
+          <h2 class="text-3xl font-bold">
+            <span class="bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text text-transparent">Hablemos</span>
+          </h2>
+          <p class="mt-2 text-gray-800 font-medium">
+            Descubra cómo puede ayudarle Nielsen.
+          </p>
+        </div>
+        <button
+          class="mt-4 md:mt-0 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-full text-sm font-semibold">
+          Demostración
+        </button>
+      </div>
+
+      <hr class="border-gray-300 mb-8" />
+
+      <!-- Links & Social -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+        <div>
+          <p class="font-semibold text-gray-800">Soluciones</p>
+          <ul class="mt-2 space-y-1">
+            <li>Ubicaciones</li>
+            <li>Perspectivas</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-800">Acerca de Nielsen</p>
+          <ul class="mt-2 space-y-1">
+            <li>Carreras profesionales</li>
+            <li>Centro de noticias</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-800">Archivos SEC</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <!-- Iconos sociales (usa Heroicons, FontAwesome o SVGs) -->
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Legal -->
+      <div class="text-xs text-gray-500 space-y-1">
+        <p>Copyright © 2025 The Nielsen Company (US), LLC. Todos los derechos reservados.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+          <a href="#" class="underline">Aviso de privacidad</a>
+          <a href="#" class="underline">Condiciones de uso</a>
+          <a href="#" class="underline">No vender ni compartir mis datos personales</a>
+          <a href="#" class="underline">Línea de ayuda a la integridad</a>
+          <a href="#" class="underline">Aviso de privacidad sanitaria</a>
+          <!-- ...otros enlaces -->
+        </div>
+      </div>
+    </div>
+    <script>
+      // Mostrar el modal
+      document.getElementById('openModal').onclick = function () {
+        document.getElementById('modal').classList.remove('hidden');
+      };
+      // Ocultar el modal
+      document.getElementById('closeModal').onclick = function () {
+        document.getElementById('modal').classList.add('hidden');
+      };
+      // Opcional: cerrar modal al pulsar fuera
+      document.getElementById('modal').onclick = function (e) {
+        if (e.target === this) this.classList.add('hidden');
+      };
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        form.classList.add("validated");
+        if (!form.checkValidity()) {
+          form.querySelectorAll(":invalid")[0].focus();
+          return;
+        }
+      });
+    </script>
+  </footer>
+
+</body>
+
+</html>
